@@ -1,0 +1,13 @@
+{
+  "product": "An AI assistant that helps support agents answer customers",
+  "market": "Customer service software for large companies",
+  "region": "India",
+  "buyers": "Banks, insurers and other financial companies with their own support teams",
+  "goal": "A launch plan for the first 90 days, built on evidence",
+  "competitors": [
+    { "name": "Freshworks", "site": "freshworks.com" },
+    { "name": "Zendesk", "site": "zendesk.com" },
+    { "name": "Intercom", "site": "intercom.com" }
+  ],
+  "public_bodies": ["gov.in", "rbi.org.in"]
+}
