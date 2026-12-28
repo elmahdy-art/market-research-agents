@@ -1,7 +1,8 @@
 [project]
 name = "market-research-agents"
 version = "1.0.0"
-description = "Four AI agents research a market and write the launch plan. Code checks every source."
+description = "Four AI agents draft a launch plan. Code checks cited links against the search results and writes the scorecard."
+license = "MIT"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [

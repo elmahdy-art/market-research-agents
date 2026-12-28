@@ -1,8 +1,18 @@
-# Market research agents
+# The launch plan that graded itself
 
-Four AI agents research a market and write the plan for launching a product in it. You tell them what the product is, where it will be sold, who buys it and who else sells one. You get a launch plan in which every fact names its source.
+Four AI agents wrote a market research report. On the first run, the report said they had answered all 13 questions. **The script counted seven.**
 
-A program without any AI in it stands between them. It compares the links the agents cite with the links their searches really returned. What doesn't match is taken out, and the plan says so at the end.
+![Original run. The report claimed 13 answers out of 13. The script counted 7 out of 13.](docs/first-run.png)
+
+The report gave itself a pass on all four targets. It missed every one. Now code writes the scorecard and removes findings whose links never came back in a search. You still have to read each page to see whether it supports the claim.
+
+**[Read the illustrated demo plan](docs/launch-plan.md)** · [See the claim that was removed](docs/launch-plan.md#one-claim-two-answers) · [Run the free demo](#see-it-work-without-any-key)
+
+The numbers above come from the original capstone. The demo uses fictional climbing gyms, invented sources and scripted replies so you can follow the check without spending money.
+
+## How the four agents work
+
+Start with a product, a market, a buyer and competitors. The agents research the market and turn the findings into a launch plan. A separate program checks links before the analysis and again in the finished plan.
 
 <p>
 <picture>
@@ -13,9 +23,9 @@ A program without any AI in it stands between them. It compares the links the ag
 
 I built it twice, in [CrewAI](src/market_agents/flow.py) and in [n8n](n8n/README.md). Both versions have the same agents, get the same instructions and use the same search server.
 
-## The plan that marked itself
+## What went wrong on the first run
 
-On the first real run, a script marked the research, and the agent who writes the plan was told to report those marks. It reported better ones:
+The planner received the script's measurements and instructions to report them. These are the figures it wrote alongside the actual measurements.
 
 | | The plan said | The script had found |
 |---|---|---|
@@ -24,7 +34,7 @@ On the first real run, a script marked the research, and the agent who writes th
 | Links | 0 broken | 3 that no search had returned |
 | Time | under 15 minutes | 20.4 minutes |
 
-Every one of the four targets had been missed, and the plan said "Pass" to each. This is what changed after that:
+The original check counted links missing from the search results. Whether a page still opens is a separate test. Here is what changed after that run.
 
 - **Code compares the links.** The search server keeps a receipt for every result it hands out. A finding counts only when its link is on a receipt.
 - **Open questions go back.** When fewer than 9 in 10 questions have an answer, the researcher looks again, once.
@@ -152,6 +162,10 @@ It was built and tested on Windows 11, with Python 3.13, CrewAI 1.15 and n8n 2.5
 
 This was my capstone project in Virginia Tech's [Applied Agentic AI program](https://badges.parchment.com/public/assertions/TQ6Io6Y8RkeefGAic9ivXQ), which I finished in December 2026. The task was to build one system twice, in CrewAI and in n8n. What I handed in had started from the course's notebook. For this repo the course's half was written new, so none of its material is in here.
 
-## Who made it
+## My role
 
-I'm Mohamed Elmahdy, a graphic designer in Washington DC. Claude Code wrote most of the code. I decided what to build and checked the results. My design work is at [elmahdy.art](https://elmahdy.art).
+I'm [Mohamed Elmahdy](https://elmahdy.art), a graphic designer in Washington, DC. I compared the reports with the script's measurements. After the first run I wanted the final plan to show a failed check even if the writer called it a pass. Claude Code wrote most of the code. Codex ran the scripted demo and helped lay out the [sample plan](docs/launch-plan.md).
+
+## License
+
+The [MIT License](LICENSE) covers the code in this repository. It excludes fonts and artwork, including illustrations, screenshots and graphics. Third party materials retain their own licenses.

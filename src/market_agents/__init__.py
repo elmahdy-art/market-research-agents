@@ -1,1 +1,1 @@
-"""Four AI agents that research a market and write the launch plan, with code checking every source."""
+"""Four agents draft a launch plan. Code compares cited links with search results."""
