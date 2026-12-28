@@ -65,11 +65,13 @@ You can read the plan and every step on the way to it in `output/demo`.
 
 ## Use it on a real market
 
+**Check the cost before starting.** The Python commands below ask for confirmation when you use Claude, unless you supply `--yes`. A local model can still use your search quota. The [live n8n workflow](n8n/README.md#run-it-for-real) starts without a confirmation prompt and can incur charges immediately. Use the scripted demo first.
+
 1. Copy `.env.example` to `.env`. Put in an API key from [Anthropic](https://platform.claude.com) and one from [SerpAPI](https://serpapi.com), which does the Google searches.
 2. Run the [example](briefs/support-assistant-india.json) with `uv run research`. It plans the launch of an AI assistant for the support teams of Indian banks, against Freshworks, Zendesk and Intercom.
 3. For your own product, type `uv run chat` and answer six questions. Or write a file like the example and give its name to `uv run research`.
 
-It tells you what earlier runs cost and waits for a yes. Every run gets a folder of its own in `output`:
+Each Python run writes to its own folder in `output`.
 
 | File | What is in it |
 |---|---|
@@ -85,6 +87,8 @@ It tells you what earlier runs cost and waits for a yes. Every run gets a folder
 To try every link of a finished run, type `uv run check-links` and the name of its folder.
 
 ## The same thing in n8n
+
+The screenshot shows the scripted demo. With live credentials, check the brief and your spending limits before you start. n8n does not pause for approval.
 
 <p>
 <picture>

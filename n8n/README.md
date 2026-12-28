@@ -1,6 +1,8 @@
 # The n8n version
 
-The same four agents as a workflow you can watch. They get the same words as in the CrewAI version, use the same search server and go through the same check. At the end n8n also turns the plan into a Google Doc and a PDF.
+Watch the four agents work through a product brief. They share the CrewAI version’s prompts, search server and checks. With a Google account connected, n8n can also save the plan as a Google Doc and a PDF.
+
+**Choose the demo for a free run.** The live workflow starts without asking for approval and can use paid model calls and search credits.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/n8n-dark.png">
@@ -42,12 +44,14 @@ Open http://localhost:5678, then the workflow **Market research agents**, and pr
 
 ## Run it for real
 
+**Before you connect a paid account**, review the brief, provider limits and available search credits. Both the execution button and a live webhook request can start spending immediately. Keep the demo separate from your live workflow.
+
 1. Fill in `.env`, as in the [main README](../README.md#use-it-on-a-real-market), and also `SEARCH_SERVER_KEY`. Any long random text will do. It keeps other programs out of your search server.
 2. Start the search server with `uv run server`.
 3. Start n8n with `pwsh -File n8n/start-n8n.ps1`. On a Mac or Linux, export the real `ANTHROPIC_API_KEY` and `SEARCH_SERVER_KEY`, leave out `ANTHROPIC_BASE_URL`, and start it as above.
 4. Press **Execute workflow**. That runs the example brief.
 
-n8n doesn't ask before it spends money, so check the brief first. To use your own, publish the workflow and send the brief to it:
+To use your own brief, publish the workflow in n8n and send it the file.
 
 ```
 curl -X POST http://localhost:5678/webhook/launch-plan -H "content-type: application/json" -d @briefs/support-assistant-india.json
