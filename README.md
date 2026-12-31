@@ -168,7 +168,7 @@ This was my capstone project in Virginia Tech's [Applied Agentic AI program](htt
 
 ## My role
 
-I'm [Mohamed Elmahdy](https://elmahdy.art), a graphic designer in Washington, DC. I compared the reports with the script's measurements. After the first run I wanted the final plan to show a failed check even if the writer called it a pass. Claude Code wrote most of the code. Codex ran the scripted demo and helped lay out the [sample plan](docs/launch-plan.md).
+I'm [Mohamed Elmahdy](https://elmahdy.art), a graphic designer in Washington, DC. I compared the reports with the script's measurements. After the first run I wanted the final plan to show a failed check even if the writer called it a pass. I set the rules and directed the work, with AI as my tool for the code. The [sample plan](docs/launch-plan.md) shows the result.
 
 ## License
 
