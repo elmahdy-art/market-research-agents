@@ -46,7 +46,7 @@ The original check counted links missing from the search results. Whether a page
 You need [uv](https://docs.astral.sh/uv/). Nothing here costs money.
 
 ```
-git clone https://github.com/mAhDy505/market-research-agents
+git clone https://github.com/elmahdy-art/market-research-agents
 cd market-research-agents
 uv run demo
 ```
